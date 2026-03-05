@@ -36,11 +36,19 @@ const KataSidebar: Component<Props> = (props) => {
         });
     });
 
-    // Map slug -> serial number (based on sorted index)
+    const parseKataNumber = (slug: string): number | null => {
+        const match = slug.match(/^(\d+)/);
+        if (!match) return null;
+        const value = Number(match[1]);
+        return Number.isFinite(value) ? value : null;
+    };
+
+    // Map slug -> serial number (based on numeric slug prefix)
     const serialMap = createMemo(() => {
         const map = new Map<string, number>();
         props.katas.forEach((k, i) => {
-            map.set(k.slug, i + 1);
+            const parsed = parseKataNumber(k.slug);
+            map.set(k.slug, parsed ?? (i + 1));
         });
         return map;
     });
