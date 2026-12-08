@@ -55,8 +55,6 @@ python-opencv-katas/
 │       │   └── output-panel.tsx
 │       └── pages/
 │           └── kata-page.tsx
-└── scripts/
-    └── publish-oss.sh           # Publish filtered copy to OSS repo
 ```
 
 ---
@@ -207,47 +205,6 @@ Restart the backend — katas are seeded from Markdown files on startup. The sta
 | **Beginner** | OpenCV basics, image loading, color spaces, pixel access, resizing, drawing |
 | **Intermediate** | Thresholding, blurring, edge detection, morphology, contours |
 | **Advanced** | Feature detection, video processing, object tracking, pipelines |
-
----
-
-## Publishing to OSS
-
-The `scripts/publish-oss.sh` script publishes a filtered copy of this repo to the public OSS repository at [algorisys-oss/python-opencv-katas](https://github.com/algorisys-oss/python-opencv-katas). Internal files (AI prompts, dev scripts, etc.) are stripped via `.ossignore`.
-
-### Dry run (preview what will be published)
-
-```bash
-./scripts/publish-oss.sh
-```
-
-### Push to OSS repo
-
-```bash
-./scripts/publish-oss.sh --push
-```
-
-### Push with a custom commit message
-
-```bash
-OSS_MESSAGE="feat: add kata 00-03 beginner path" ./scripts/publish-oss.sh --push
-```
-
-### Override the remote (if needed)
-
-```bash
-OSS_REMOTE=git@github.com:algorisys-oss/python-opencv-katas.git ./scripts/publish-oss.sh --push
-```
-
-### What gets excluded
-
-Files listed in `.ossignore` are removed before publishing:
-
-- `CLAUDE.MD` — AI system prompt
-- `system-prompt.md`, `todo.md` — internal docs
-- `scripts/publish-oss.sh` — the publish script itself
-- `start_dev.sh` — local dev script
-- `.env`, `.env.*` — secrets
-- `.ossignore` — meta config
 
 ---
 
